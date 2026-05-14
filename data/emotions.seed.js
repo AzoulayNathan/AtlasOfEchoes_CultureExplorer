@@ -1,0 +1,1 @@
+window.ATLAS_EMOTIONS = [{"id": "", "label": "— None —"}, {"id": "serenity", "label": "Serenity"}, {"id": "melancholy", "label": "Melancholy"}, {"id": "clarity", "label": "Clarity"}, {"id": "doubt", "label": "Doubt"}, {"id": "fervor", "label": "Fervor"}, {"id": "vertigo", "label": "Vertigo"}, {"id": "revolt", "label": "Revolt"}];

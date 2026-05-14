@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atlas of Echoes</title>
+  <meta name="description" content="Atlas of Echoes — one quote per country, constellations, wandering." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<audio id="bgAudio" loop preload="none"></audio>
+
+<body>
+  <div id="hoverTitle" class="hoverTitle" aria-hidden="true"></div>
+  <div id="grain"></div>
+
+  <div id="lock" class="overlay">
+    <div class="card lockCard">
+      <div class="title">Atlas of Echoes</div>
+      <div class="subtitle">Enter access code</div>
+      <div class="row">
+        <input id="codeInput" type="password" inputmode="text" autocomplete="off" placeholder="Code…" />
+        <button id="unlockBtn" class="btn">Enter</button>
+      </div>
+      <div class="hint">Change the code in <span class="mono">app.js</span>.</div>
+    </div>
+  </div>
+
+  <canvas id="scene"></canvas>
+
+  <header class="hud">
+    <div class="brand">
+      <div class="brand-title">Atlas of Echoes</div>
+      <div class="brand-sub">ink atlas • constellations • wandering</div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="toggleWander" class="btn ghost" title="Toggle wandering spotlight">Wander</button>
+      <button id="addBtn" class="btn" title="Add / replace a quote">Add</button>
+      <button id="toggleMusic" class="btn ghost" title="Toggle music">Music</button>
+
+    </div>
+  </header>
+
+  <aside id="panel" class="panel hidden" aria-hidden="true">
+    <div class="panel-top">
+      <div class="panel-title">Constellation</div>
+      <button id="closePanel" class="iconBtn" title="Close">✕</button>
+    </div>
+
+    <div class="placeTitle" id="pPlaceTitle">—</div>
+    <div class="quote" id="pQuote">—</div>
+    <div class="meta" id="pMeta">—</div>
+
+    <div class="mini">
+      <div class="mini-head">
+        <div>
+          <div class="mini-title">Atlas</div>
+          <div class="mini-sub2" id="pCapital">Capital: —</div>
+        </div>
+
+        <div class="mini-sub">
+          <!-- Robust flag: real image + fallback text -->
+          <img id="pFlagImg" class="flagImg" alt="" decoding="async" loading="lazy" />
+
+          <span id="pCountry">—</span>
+        </div>
+      </div>
+
+      <div class="mini-mapWrap">
+        <img id="miniMap" alt="minimap" src="assets/img/minimap.png" />
+        <div id="miniDot" class="mini-dot"></div>
+        <div id="miniView" class="mini-view"></div>
+      </div>
+    </div>
+
+    <div class="panel-actions">
+      <button id="spotlightNow" class="btn ghost">Random</button>
+    </div>
+  </aside>
+
+  <div id="modal" class="overlay hidden" aria-hidden="true">
+    <div class="card wide">
+      <div class="title">Add / Replace quote</div>
+      <div class="subtitle">One quote per country • quote ≤ 20 words • emotion optional</div>
+
+      <div class="grid">
+        <label class="full">
+          <span>Country search</span>
+          <input id="fCountrySearch" type="text" placeholder="Type to filter countries…" />
+        </label>
+        <label>
+          <span>Country</span>
+          <select id="fCountry"></select>
+        </label>
+        <label>
+          <span>City</span>
+          <input id="fCity" type="text" placeholder="e.g., Kyoto" />
+        </label>
+
+        <label class="full">
+          <span>Quote (English)</span>
+          <textarea id="fQuote" rows="2" placeholder="Paste the quote…"></textarea>
+        </label>
+
+        <label>
+          <span>Author</span>
+          <input id="fAuthor" type="text" placeholder="e.g., Virginia Woolf" />
+        </label>
+        <label>
+          <span>Date</span>
+          <input id="fDate" type="text" placeholder="e.g., 1925" />
+        </label>
+
+        <label class="full">
+          <span>Emotion (optional)</span>
+          <select id="fEmotion"></select>
+        </label>
+      </div>
+
+      <div class="row right">
+        <button id="cancelBtn" class="btn ghost">Cancel</button>
+        <button id="saveBtn" class="btn">Save</button>
+      </div>
+
+      <div class="hint">
+        Navigation: <span class="mono">Drag</span> (360°) • <span class="mono">Wheel</span> zoom • <span class="mono">WASD</span>/<span class="mono">Arrows</span> move
+      </div>
+    </div>
+  </div>
+
+  <footer class="tips">
+    <span class="mono">Drag</span> travel • <span class="mono">Wheel</span> zoom • <span class="mono">Hover</span> quote • <span class="mono">Click</span> open
+  </footer>
+
+  <script src="data/countries.seed.js"></script>
+  <script src="data/emotions.seed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
